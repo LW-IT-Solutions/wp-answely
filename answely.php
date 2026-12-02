@@ -3,7 +3,7 @@
  * Plugin Name:       Answely – AI Answers for Site Search
  * Plugin URI:        https://answely.com/
  * Description:       Short AI answers with sources above your site search results. Adds the Answely script with your site key, an answer field block and shortcode, consent handling and an optional synchronization of public content.
- * Version:           1.5.1
+ * Version:           1.5.2
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Answely
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const ANSWELY_VERSION = '1.5.1';
+const ANSWELY_VERSION = '1.5.2';
 const ANSWELY_OPTION  = 'answely';
 
 /**
@@ -1158,7 +1158,7 @@ function answely_tab_connection( array $e, array $service ) {
 	echo '</td></tr></table>';
 	submit_button( __( 'Save site key', 'answely' ) );
 	echo '</form>';
-	echo '<p><a class="button" href="' . esc_url( $service['app'] . '/login' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open Answely account', 'answely' ) . '</a> ';
+	echo '<p class="answely-actions"><a class="button" href="' . esc_url( $service['app'] . '/login' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Open Answely account', 'answely' ) . '</a> ';
 	echo '<a href="' . esc_url( $service['app'] . '/register' ) . '" target="_blank" rel="noopener">' . esc_html__( 'No account yet? Create one', 'answely' ) . '</a></p>';
 	echo '</div>';
 
@@ -1209,11 +1209,11 @@ function answely_tab_display( array $e ) {
 	echo '<input type="hidden" name="answely[_tab]" value="display">';
 
 	echo '<div class="answely-card"><h2>' . esc_html__( 'Display', 'answely' ) . '</h2>';
-	echo '<p>' . esc_html__( 'Design, colours, texts, position of the box and which search fields it attaches to are set in your Answely account, with a preview. The standard WordPress search field is detected automatically.', 'answely' ) . '</p>';
+	echo '<p>' . esc_html__( 'Design, colors, texts, position of the box and which search fields it attaches to are set in your Answely account, with a preview. The standard WordPress search field is detected automatically.', 'answely' ) . '</p>';
 	echo '<table class="form-table" role="presentation">';
 	echo '<tr><th scope="row">' . esc_html__( 'Load Answely', 'answely' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Load Answely', 'answely' ) . '</legend>';
-	echo '<label><input type="radio" name="answely[load]" value="everywhere"' . checked( 'everywhere', $e['load'], false ) . '> ' . esc_html__( 'On every page (recommended: answers while visitors type in any search field)', 'answely' ) . '</label><br>';
-	echo '<label><input type="radio" name="answely[load]" value="search"' . checked( 'search', $e['load'], false ) . '> ' . esc_html__( 'Only on search results and on pages with the Answely answer field', 'answely' ) . '</label>';
+	echo '<label class="answely-check"><input type="radio" name="answely[load]" value="everywhere"' . checked( 'everywhere', $e['load'], false ) . '> ' . esc_html__( 'On every page (recommended: answers while visitors type in any search field)', 'answely' ) . '</label><br>';
+	echo '<label class="answely-check"><input type="radio" name="answely[load]" value="search"' . checked( 'search', $e['load'], false ) . '> ' . esc_html__( 'Only on search results and on pages with the Answely answer field', 'answely' ) . '</label>';
 	echo '</fieldset></td></tr>';
 	echo '<tr><th scope="row"><label for="answely-locale">' . esc_html__( 'Answer language', 'answely' ) . '</label></th><td><select id="answely-locale" name="answely[locale]">';
 	foreach ( $languages as $code => $label ) {
@@ -1225,10 +1225,10 @@ function answely_tab_display( array $e ) {
 	echo '<div class="answely-card"><h2>' . esc_html__( 'Consent', 'answely' ) . '</h2>';
 	echo '<p>' . esc_html__( 'The Answely box sets no cookies and stores no visitor identifier. Whether you ask for consent depends on your privacy assessment; the privacy text modules in your Answely account help.', 'answely' ) . '</p>';
 	echo '<table class="form-table" role="presentation">';
-	echo '<tr><th scope="row">' . esc_html__( 'Wait for consent', 'answely' ) . '</th><td><label><input type="checkbox" name="answely[zustimmung]" value="1"' . checked( $e['zustimmung'], true, false ) . '> ';
+	echo '<tr><th scope="row">' . esc_html__( 'Wait for consent', 'answely' ) . '</th><td><label class="answely-check"><input type="checkbox" name="answely[zustimmung]" value="1"' . checked( $e['zustimmung'], true, false ) . '> ';
 	echo esc_html__( 'Fetch no configuration and no answer from Answely until the visitor has agreed', 'answely' ) . '</label>';
 	echo '<p class="description">' . esc_html__( 'The script file is still loaded from cdn.answely.com: the browser of the visitor requests it like any file from another host, which transmits the IP address and the user agent. Before consent the script fetches neither its configuration nor any answer from api.answely.com. IAB TCF v2 (purpose 1) and consented.eu are detected automatically.', 'answely' ) . '</p></td></tr>';
-	echo '<tr><th scope="row">' . esc_html__( 'WP Consent API', 'answely' ) . '</th><td><label><input type="checkbox" id="answely-wp-consent" name="answely[wp_consent]" value="1" aria-controls="answely-category"' . checked( $e['wp_consent'], true, false ) . '> ';
+	echo '<tr><th scope="row">' . esc_html__( 'WP Consent API', 'answely' ) . '</th><td><label class="answely-check"><input type="checkbox" id="answely-wp-consent" name="answely[wp_consent]" value="1" aria-controls="answely-category"' . checked( $e['wp_consent'], true, false ) . '> ';
 	echo esc_html__( 'Take consent from the WP Consent API', 'answely' ) . '</label> ';
 	echo '<label for="answely-category" class="screen-reader-text">' . esc_html__( 'Consent category', 'answely' ) . '</label><select id="answely-category" name="answely[consent_category]">';
 	foreach ( answely_consent_categories() as $code => $label ) {
@@ -1351,7 +1351,7 @@ function answely_tab_help( array $service ) {
 	$flow = array(
 		array( 'admin-site-alt3', __( 'Index', 'answely' ), __( 'Answely reads the public pages of your verified domain (crawling, or the content sync of this plugin) and builds a search index.', 'answely' ) ),
 		array( 'shield', __( 'Configuration', 'answely' ), __( 'On every page where it loads, the box fetches its configuration (site key and language) from Answely; with "Wait for consent" only after the visitor agrees.', 'answely' ) ),
-		array( 'format-chat', __( 'Question and answer', 'answely' ), __( 'When a visitor searches, the box sends the question, the language, the site key, the page address and the referring page address (both without parameters) to Answely, for follow-up questions optionally also earlier questions and answers of the same box. Answely answers only from sections of your site that back the answer and lists them as sources. Every answer is labelled as AI-generated.', 'answely' ) ),
+		array( 'format-chat', __( 'Question and answer', 'answely' ), __( 'When a visitor searches, the box sends the question, the language, the site key, the page address and the referring page address (both without parameters) to Answely, for follow-up questions optionally also earlier questions and answers of the same box. Answely answers only from sections of your site that back the answer and lists them as sources. Every answer is labeled as AI-generated.', 'answely' ) ),
 		array( 'search', __( 'Fallback', 'answely' ), __( 'Your search keeps working at all times; if Answely is unavailable, the box simply does not appear.', 'answely' ) ),
 	);
 	echo '<ol class="answely-flow">';

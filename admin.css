@@ -195,12 +195,12 @@
 	padding: 5px 0;
 }
 
-.answely-steps li + li::before {
+.answely-steps li:not(:last-child)::after {
 	content: "";
 	position: absolute;
 	left: 9px;
-	top: -6px;
-	height: 12px;
+	top: 25px;
+	bottom: -5px;
 	border-left: 2px solid #dcdcde;
 }
 
@@ -713,6 +713,7 @@ body.answely-modal-open {
 	grid-template-columns: 24px 1fr;
 	column-gap: 8px;
 	align-items: center;
+	align-content: center;
 	margin: 0;
 	padding: 10px 12px;
 	border: 1px solid #c3c4c7;
@@ -1017,4 +1018,48 @@ body.answely-modal-open {
 @keyframes answely-pulse {
 	0% { box-shadow: 0 0 0 0 rgba(56, 88, 233, .35); }
 	100% { box-shadow: 0 0 0 10px rgba(56, 88, 233, 0); }
+}
+
+/* 1.5.2: spacing, hanging indent and small screens. */
+/* Also beats the core rule for the first label in a table cell (.form-table td > label:first-child). */
+.answely-wrap .answely-check,
+.answely-wrap .form-table td > label.answely-check {
+	display: inline-flex;
+	gap: 6px;
+	align-items: flex-start;
+	max-width: 100%;
+}
+
+.answely-wrap .answely-check input[type=checkbox],
+.answely-wrap .answely-check input[type=radio] {
+	flex: none;
+	margin: 1px 0 0;
+}
+
+.answely-wrap .form-table td > label.answely-token-remove {
+	display: flex;
+	margin-top: 8px;
+}
+
+.answely-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+}
+
+.answely-wrap .answely-after-button {
+	margin-top: 8px;
+}
+
+@media (max-width: 782px) {
+	.answely-wrap .answely-check input[type=checkbox],
+	.answely-wrap .answely-check input[type=radio] {
+		margin-top: -2px;
+	}
+
+	.answely-inline input[type=text] {
+		flex-basis: 100%;
+		max-width: none;
+	}
 }

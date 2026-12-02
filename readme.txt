@@ -4,7 +4,7 @@ Tags: search, ai, answers, site search, faq
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,14 +12,14 @@ Short AI answers with sources from your own pages, right in your site search. Pr
 
 == Description ==
 
-[Answely](https://answely.com/) shows a short, AI-generated answer above the results of your site search, with links to the pages of your website that back it. If none of your pages backs an answer, the box says so instead of inventing one. Every answer is labelled as AI-generated, and your normal search keeps working at all times.
+[Answely](https://answely.com/) shows a short, AI-generated answer above the results of your site search, with links to the pages of your website that back it. If none of your pages backs an answer, the box says so instead of inventing one. Every answer is labeled as AI-generated, and your normal search keeps working at all times.
 
 This plugin connects your WordPress site to your Answely account. You need an Answely account (a free plan is available) and a verified domain.
 
 = What the plugin does =
 
 * **Connection:** paste the site key, check the connection with one click (does not use your answer quota) and ask a test question right in the admin.
-* **Search field:** the answer box attaches to the standard WordPress search field automatically. Design, colours, texts, position and the search fields it uses are set in your Answely account with a preview.
+* **Search field:** the answer box attaches to the standard WordPress search field automatically. Design, colors, texts, position and the search fields it uses are set in your Answely account with a preview.
 * **Answer field block and shortcode:** add a question field that shows the answer right below it, for example on a help or FAQ page: the block "Answely answer field" or `[answely]`. Without JavaScript or Answely it falls back to the normal search results page.
 * **Where to load:** on every page, or only on search results and pages with the answer field.
 * **Language:** follows the language of each page (works with Polylang and WPML) or a fixed language.
@@ -94,6 +94,15 @@ All settings of the plugin are removed. Documents sent by the content sync stay 
 
 == Changelog ==
 
+= 1.5.2 =
+* Setup steps: the connecting line now joins the icons also when a step wraps to two lines.
+* Content sync: "Remove saved token" sits on its own line below the token field; the note below "Reset synchronization state" has space above it.
+* Connection: "No account yet? Create one" has space next to the "Open Answely account" button.
+* Display & privacy: page tiles keep name and status together when a neighboring tile is taller.
+* Test question: on small screens the field takes the full width, so the placeholder is not cut off.
+* Checkbox and radio labels that wrap keep a hanging indent.
+* American spelling throughout ("colors", "labeled").
+
 = 1.5.1 =
 * Test question: source cards show the query part of the address too, so sites with plain permalinks no longer show only "/".
 * Connection: "Last check" shows the time of the check that just ran.
@@ -111,7 +120,7 @@ All settings of the plugin are removed. Documents sent by the content sync stay 
 = 1.4.0 =
 * Settings page: status badge next to the title, a progress ring for the setup steps and icons on the tabs, which now work as an accessible tab list (arrow keys, Home, End).
 * Content sync: tiles and a share bar for accepted, pending and rejected documents, a status badge, and rejected content as a table with edit links.
-* Checks and test questions show a loading indicator and a coloured result with an icon; the test question shows a character counter.
+* Checks and test questions show a loading indicator and a colored result with an icon; the test question shows a character counter.
 * Copy buttons for the shortcode and the consent calls, with feedback and a fallback that selects the text.
 * Resetting the sync state and disconnecting customer orders ask for confirmation in a dialog of the admin.
 * The Help tab shows how Answely works as four steps; the answer field has clearer focus rings, larger touch targets and works on light and dark themes.
@@ -142,6 +151,9 @@ All settings of the plugin are removed. Documents sent by the content sync stay 
 * First version: site key, consent mode, script tag in the page head.
 
 == Upgrade Notice ==
+
+= 1.5.2 =
+Layout fixes on the settings page (setup steps, spacing, small screens). No change to what is sent.
 
 = 1.5.1 =
 Fixes the source paths with plain permalinks, the "Last check" line and the queue for excluded content. No change to what is sent.

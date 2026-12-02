@@ -913,12 +913,12 @@ function answely_sync_seite() {
 	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="answely_sync">';
 	wp_nonce_field( 'answely_sync' );
 	echo '<div class="answely-card"><h2>' . esc_html__( 'Settings', 'answely' ) . '</h2><table class="form-table" role="presentation">';
-	echo '<tr><th scope="row">' . esc_html__( 'Content sync', 'answely' ) . '</th><td><label><input type="checkbox" name="an" value="1"' . checked( ! empty( $s['an'] ), true, false ) . '> ' . esc_html__( 'Send public content to Answely', 'answely' ) . '</label>';
+	echo '<tr><th scope="row">' . esc_html__( 'Content sync', 'answely' ) . '</th><td><label class="answely-check"><input type="checkbox" name="an" value="1"' . checked( ! empty( $s['an'] ), true, false ) . '> ' . esc_html__( 'Send public content to Answely', 'answely' ) . '</label>';
 	echo '<p class="description">' . esc_html__( 'Switching off removes the documents this site has sent from Answely.', 'answely' ) . '</p></td></tr>';
 
 	echo '<tr><th scope="row">' . esc_html__( 'Content types', 'answely' ) . '</th><td><fieldset><legend class="screen-reader-text">' . esc_html__( 'Content types', 'answely' ) . '</legend>';
 	foreach ( answely_sync_available_types() as $name => $label ) {
-		echo '<label><input type="checkbox" name="types[]" value="' . esc_attr( $name ) . '"' . checked( in_array( $name, $types, true ), true, false ) . '> ' . esc_html( $label ) . '</label><br>';
+		echo '<label class="answely-check"><input type="checkbox" name="types[]" value="' . esc_attr( $name ) . '"' . checked( in_array( $name, $types, true ), true, false ) . '> ' . esc_html( $label ) . '</label><br>';
 	}
 	echo '</fieldset></td></tr>';
 
@@ -935,12 +935,12 @@ function answely_sync_seite() {
 		$saved = get_option( 'answely_push_token', '' );
 		echo '<input type="password" id="answely-token" name="token" class="regular-text code" autocomplete="new-password" spellcheck="false" value="" placeholder="' . esc_attr( $token ? __( 'Saved – enter a new token to replace it', 'answely' ) : '' ) . '">';
 		if ( is_string( $saved ) && '' !== $saved ) {
-			echo ' <label><input type="checkbox" name="token_remove" value="1"> ' . esc_html__( 'Remove saved token', 'answely' ) . '</label>';
+			echo '<label class="answely-check answely-token-remove"><input type="checkbox" name="token_remove" value="1"> ' . esc_html__( 'Remove saved token', 'answely' ) . '</label>';
 		}
 		echo '<p class="description">' . esc_html__( 'Create the token in your Answely account under Website → Index; Answely shows it only once. It is stored in the WordPress database and never shown again. Alternatively define ANSWELY_PUSH_TOKEN in wp-config.php.', 'answely' ) . '</p>';
 	}
 	echo '</td></tr></table>';
-	echo '<p><label><input type="checkbox" name="rescan" value="1"> ' . esc_html__( 'Check all content again after saving', 'answely' ) . '</label></p>';
+	echo '<p><label class="answely-check"><input type="checkbox" name="rescan" value="1"> ' . esc_html__( 'Check all content again after saving', 'answely' ) . '</label></p>';
 	submit_button( __( 'Save sync settings', 'answely' ) );
 	echo '</div></form>';
 
@@ -950,7 +950,7 @@ function answely_sync_seite() {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" data-answely-confirm="' . esc_attr__( 'Reset the synchronization state? This site forgets which documents it has sent; they stay at the previous Answely website and are not removed there.', 'answely' ) . '" data-answely-confirm-button="' . esc_attr__( 'Reset state', 'answely' ) . '"><input type="hidden" name="action" value="answely_sync_reset">';
 		wp_nonce_field( 'answely_sync_reset' );
 		submit_button( __( 'Reset synchronization state', 'answely' ), 'secondary', 'submit', false );
-		echo '<p class="description">' . esc_html__( 'Only needed after changing the site key. Forgets which documents were sent; they are not removed from the previous Answely website.', 'answely' ) . '</p></form>';
+		echo '<p class="description answely-after-button">' . esc_html__( 'Only needed after changing the site key. Forgets which documents were sent; they are not removed from the previous Answely website.', 'answely' ) . '</p></form>';
 	}
 	echo '</div>';
 }
